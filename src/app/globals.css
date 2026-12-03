@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Demtur: "vardiya sabahı" paleti.
+  Şafak laciverdi (koyu yüzeyler ve kalkış tablosu), sokak lambası kehribarı (tek vurgu),
+  beton grisi zemin. Yeşil yalnızca "kapıda / zamanında" durumunu anlatır.
+  Yazı: Overpass (karayolu tabelası kökenli), tek aile; saat ve plakalar sabit genişlikli rakamla.
+*/
+@theme {
+  --color-safak: #142a44;
+  --color-gece: #0c1a2b;
+  --color-gece-2: #13253b;
+  --color-kehribar: #f2a93b;
+  --color-kehribar-koyu: #9a5f12;
+  --color-beton: #eceff2;
+  --color-kagit: #ffffff;
+  --color-murekkep: #13202f;
+  --color-ikincil: #55636f;
+  --color-cizgi: #d6dbe1;
+  --color-zamaninda: #2e9e6a;
+
+  --font-sans: var(--font-overpass), "Segoe UI", system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-beton);
+  color: var(--color-murekkep);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-kehribar);
+  outline-offset: 2px;
+}
+
+.rakam {
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }

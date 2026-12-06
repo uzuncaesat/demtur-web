@@ -27,7 +27,7 @@ export default function AnaSayfa() {
               </Link>
             </Reveal>
           </div>
-          <ul aria-label="Rakamlarla Demtur" className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-cizgi ring-1 ring-cizgi">
+          <ul aria-label={`Rakamlarla ${site.ad}`} className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-cizgi ring-1 ring-cizgi">
             {rakamlar.map((r) => (
               <li key={r.etiket} className="bg-white p-6 sm:p-8">
                 <StatCounter {...r} />
@@ -41,7 +41,7 @@ export default function AnaSayfa() {
       <section className="bg-petrol py-20 text-white sm:py-24">
         <Kapsayici className="grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="flex flex-col gap-8">
-            <SectionHead ters ust="Neden Demtur" baslik="Güvenliği sözle değil, sistemle sağlıyoruz" aciklama="Her araç izlenir, her belge takip edilir, her şoför kontrolden geçer. Kurumunuz da bu kayıtları görebilir." />
+            <SectionHead ters ust={`Neden ${site.ad}`} baslik="Güvenliği sözle değil, sistemle sağlıyoruz" aciklama="Her araç izlenir, her belge takip edilir, her şoför kontrolden geçer. Kurumunuz da bu kayıtları görebilir." />
             <Reveal>
               <Link href="/guvenlik" className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3.5 text-[16px] font-bold text-petrol hover:bg-gunes-acik">
                 Güvenlik ve takip <ArrowRight className="h-5 w-5" aria-hidden="true" />

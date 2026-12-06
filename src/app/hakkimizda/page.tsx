@@ -9,7 +9,7 @@ import { sayfaMeta } from "@/lib/seo";
 
 export const metadata = sayfaMeta({
   baslik: "Hakkımızda",
-  aciklama: `${site.kurulusYili}'dan bu yana ${site.sehir}'de personel ve öğrenci taşımacılığı. Demtur'un hikayesi, misyonu, vizyonu ve ekibi.`,
+  aciklama: `${site.kurulusYili}'dan bu yana ${site.sehir}'de personel ve öğrenci taşımacılığı. ${site.ad}'un hikayesi, misyonu, vizyonu ve ekibi.`,
   yol: "/hakkimizda",
 });
 
@@ -36,7 +36,7 @@ export default function Hakkimizda() {
             <SectionHead ust="Hikayemiz" baslik="Küçük bir filodan kurumsal bir servis firmasına" />
             <Reveal className="flex flex-col gap-4 text-[17px] leading-relaxed text-soluk">
               <p>
-                Demtur, {site.ilce}&apos;deki fabrikaların personel servisi ihtiyacını karşılamak için kuruldu. İlk günden beri
+                {site.ad}, {site.ilce}&apos;deki fabrikaların personel servisi ihtiyacını karşılamak için kuruldu. İlk günden beri
                 tek bir ilkemiz var: servis, vardiya başlamadan kapıda olmalı.
               </p>
               <p>

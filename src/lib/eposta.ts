@@ -3,8 +3,8 @@ import { Resend } from "resend";
 /*
   Form e-postaları Resend ile gönderilir. Vercel > Project > Settings > Environment Variables:
     RESEND_API_KEY  — resend.com hesabından alınan anahtar
-    FORM_ALICI      — taleplerin düşeceği adres (ör. teklif@demtur.com.tr)
-    FORM_GONDEREN   — alan adı Resend'de doğrulandıktan sonra, ör. "Demtur Web <web@demtur.com.tr>"
+    FORM_ALICI      — taleplerin düşeceği adres (ör. teklif@alanadiniz.com.tr)
+    FORM_GONDEREN   — alan adı Resend'de doğrulandıktan sonra, ör. "HollyDem Tur Web <web@alanadiniz.com.tr>"
   TODO: Bu değerler tanımlanana kadar form hiçbir şey göndermez ve kullanıcıya
         "önizleme" mesajıyla birlikte WhatsApp / telefon alternatifini gösterir.
 */
@@ -25,7 +25,7 @@ export async function formuGonder(konu: string, alanlar: [string, string][], yan
 
   try {
     const { error } = await new Resend(anahtar).emails.send({
-      from: process.env.FORM_GONDEREN || "Demtur Web <onboarding@resend.dev>",
+      from: process.env.FORM_GONDEREN || "HollyDem Tur Web <onboarding@resend.dev>",
       to: alici,
       subject: konu,
       html,

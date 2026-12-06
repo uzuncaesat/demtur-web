@@ -40,8 +40,11 @@ export function Hero() {
   return (
     <section className="relative">
       <div className="relative isolate flex h-[100svh] min-h-[620px] max-h-[980px] flex-col justify-end overflow-hidden bg-petrol text-white">
-        {/* Fotoğraflar: yumuşak geçiş + çok yavaş yakınlaşma */}
-        <div className="absolute inset-0 -z-20">
+        {/*
+          Fotoğraflar dikey (telefon videosundan kare). Telefonda tüm ekranı kaplar;
+          masaüstünde arkada bulanık hâli, sağda net hâli dikey bir kartta durur.
+        */}
+        <div className={`absolute -z-20 ${fotolar.length ? "inset-x-0 top-0 h-[62%] lg:inset-0 lg:h-auto" : "inset-0"}`}>
           {fotolar.length ? (
             <AnimatePresence initial={false}>
               <motion.div
@@ -52,14 +55,7 @@ export function Hero() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 1.2, ease: "easeInOut" }}
               >
-                <motion.div
-                  className="absolute inset-0"
-                  initial={{ scale: 1.08 }}
-                  animate={{ scale: azalt ? 1.08 : 1 }}
-                  transition={{ duration: SURE / 1000 + 1.5, ease: "linear" }}
-                >
-                  <Image src={fotolar[sira]} alt={site.heroFotoAlt} fill priority={sira === 0} sizes="100vw" className="object-cover" />
-                </motion.div>
+                <Image src={fotolar[sira]} alt="" fill priority={sira === 0} sizes="100vw" className="object-cover object-[center_82%] lg:scale-110 lg:blur-2xl lg:object-center" />
               </motion.div>
             </AnimatePresence>
           ) : (
@@ -67,19 +63,19 @@ export function Hero() {
           )}
         </div>
 
-        {/* Kurumsal mavi ton + başlığın okunması için sol alttan koyulaşma */}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-petrol/55 mix-blend-multiply" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(20deg,rgba(7,42,48,0.85)_0%,rgba(7,42,48,0.45)_38%,rgba(7,42,48,0)_65%)]" />
+        {/* Okunabilirlik: telefonda alttan, masaüstünde soldan koyulaşan petrol tonu */}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-petrol/30 mix-blend-multiply lg:bg-petrol/70" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#0b3d45_0%,#0b3d45_37%,rgba(11,61,69,0)_56%)] lg:bg-[linear-gradient(90deg,rgba(7,42,48,0.9)_0%,rgba(7,42,48,0.55)_45%,rgba(7,42,48,0.15)_100%)]" />
         <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-48 bg-gradient-to-b from-petrol-koyu/60 to-transparent" />
 
-        <div className="mx-auto w-full max-w-sayfa px-5 pb-40 sm:px-8 sm:pb-44 lg:pb-36">
+        <div className="mx-auto flex w-full max-w-sayfa items-end justify-between gap-10 px-5 pb-40 sm:px-8 sm:pb-44 lg:pb-36">
           <motion.div
             initial={azalt ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-            className="flex max-w-4xl flex-col gap-6"
+            className="flex max-w-4xl flex-col gap-6 lg:pb-6"
           >
-            <h1 className="font-dar text-[46px] font-bold uppercase leading-[0.95] tracking-[0.005em] drop-shadow-[0_2px_18px_rgba(7,42,48,0.45)] sm:text-[68px] lg:text-[84px]">
+            <h1 className="font-dar text-[40px] min-[400px]:text-[46px] font-bold uppercase leading-[0.95] tracking-[0.005em] drop-shadow-[0_2px_18px_rgba(7,42,48,0.45)] sm:text-[68px] lg:text-[80px]">
               <span className="block lg:whitespace-nowrap">Vardiyanız başlamadan</span>
               <span className="block text-gunes">servisiniz kapıda</span>
             </h1>
@@ -98,6 +94,31 @@ export function Hero() {
               </Link>
             </div>
           </motion.div>
+
+          {fotolar.length ? (
+            <motion.figure
+              initial={azalt ? false : { opacity: 0, y: 30, rotate: 2 }}
+              animate={{ opacity: 1, y: 0, rotate: 0 }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.35 }}
+              className="relative m-0 hidden aspect-[9/16] h-[min(60vh,560px)] shrink-0 overflow-hidden rounded-[28px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] ring-[6px] ring-white/15 lg:block"
+            >
+              <AnimatePresence initial={false}>
+                <motion.div
+                  key={sira}
+                  className="absolute inset-0"
+                  initial={{ opacity: 0, scale: 1.06 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ opacity: { duration: 1.2 }, scale: { duration: SURE / 1000 + 1.5, ease: "linear" } }}
+                >
+                  <Image src={fotolar[sira]} alt={site.heroFotoAlt} fill priority={sira === 0} sizes="320px" className="object-cover" />
+                </motion.div>
+              </AnimatePresence>
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-5 pb-4 pt-10 text-[13px] font-semibold text-white/90">
+                Filomuzdan
+              </figcaption>
+            </motion.figure>
+          ) : null}
         </div>
 
         {fotolar.length > 1 ? (

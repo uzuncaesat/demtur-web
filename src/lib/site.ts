@@ -1,6 +1,6 @@
 /*
   Sitedeki TÜM metin, iletişim ve hizmet verisi bu dosyada.
-  Demtur'dan bilgiler geldikçe yalnızca burayı düzenleyin.
+  Firmadan bilgiler geldikçe yalnızca burayı düzenleyin.
 
   ÖNEMLİ: Aşağıdaki iletişim bilgileri, rakamlar, referanslar ve müşteri görüşleri ÖRNEKTİR.
   Gerçek bilgiler girilince `ornekIcerik` değerini false yapın; sayfanın üstündeki
@@ -10,10 +10,10 @@
 export const site = {
   ornekIcerik: true,
 
-  ad: "Demtur",
-  tamAd: "Demtur Personel ve Öğrenci Taşımacılığı",
-  unvan: "Demtur Turizm Taşımacılık Ltd. Şti.",
-  url: "https://www.demtur.com.tr",
+  ad: "HollyDem Tur",
+  tamAd: "HollyDem Tur Personel ve Öğrenci Taşımacılığı",
+  unvan: "Demtur Turizm Taşımacılık Ltd. Şti.", // ÖRNEK: faturadaki gerçek unvanla değiştirin
+  url: "https://www.demtur.com.tr", // ÖRNEK: alan adı kesinleşince değiştirin
   aciklama:
     "Kocaeli'de fabrikalar ve okullar için personel ve öğrenci servisi. Sigortalı araçlar, GPS ile canlı takip ve SRC belgeli deneyimli şoförler.",
 
@@ -39,8 +39,8 @@ export const site = {
    * ör. ["/hero/filo-1.jpg", "/hero/filo-2.jpg"]. Boşken geçici zemin gösterilir.
    * İdeal fotoğraf: yatay, en az 2400 px genişlik, araçlar yan yana dizili, sol alt köşe sade (başlık oraya biner).
    */
-  heroFotolar: [] as string[],
-  heroFotoAlt: "Demtur filosundaki servis araçları",
+  heroFotolar: ["/hero/otobus.jpg"] as string[], // dikey (720x1280): Instagram reels karesi, ön camdaki yolcular bulanıklaştırıldı
+  heroFotoAlt: "HollyDem Tur otobüsü sisli bir sabah otoyolda",
   sosyal: {
     instagram: "",
     linkedin: "",

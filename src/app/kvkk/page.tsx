@@ -9,7 +9,7 @@ export const metadata = sayfaMeta({
   yol: "/kvkk",
 });
 
-// TASLAK: Yayından önce Demtur'un hukuk danışmanı tarafından kontrol edilmelidir.
+// TASLAK: Yayından önce firmanın hukuk danışmanı tarafından kontrol edilmelidir.
 export default function Kvkk() {
   return (
     <>

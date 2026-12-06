@@ -12,7 +12,7 @@ export default function OgGorsel() {
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#0b3d45", padding: 72, color: "white" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <div style={{ width: 64, height: 64, borderRadius: 16, background: "#f2b632" }} />
-          <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: 2 }}>DEMTUR</div>
+          <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: 2 }}>{site.ad.toLocaleUpperCase("tr-TR")}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 68, fontWeight: 800, lineHeight: 1.1 }}>Personel ve Öğrenci Servisi</div>

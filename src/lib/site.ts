@@ -31,6 +31,13 @@ export const site = {
     { gun: "Operasyon hattı", saat: "7/24" },
   ],
   kurulusYili: 2010,
+  /**
+   * Açılıştaki arka plan fotoğrafı. Dosyayı public/hero/ altına koyup yolunu yazın (ör. "/hero/filo.jpg").
+   * Boşken lacivert geçici zemin gösterilir. İdeal fotoğraf: yatay, en az 2400 px genişlik,
+   * araçlar sağ yarıda, sol taraf sade (yazı oraya biner).
+   */
+  heroFoto: "",
+  heroFotoAlt: "Demtur filosundaki servis araçları",
   sosyal: {
     instagram: "",
     linkedin: "",

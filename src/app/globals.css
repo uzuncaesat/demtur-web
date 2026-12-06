@@ -43,17 +43,3 @@ h3 {
     transition-duration: 0.01ms !important;
   }
 }
-
-/* Açılıştaki güzergah kartında servis simgesinin yol boyunca ilerlemesi */
-@keyframes yol-al {
-  from {
-    offset-distance: 0%;
-  }
-  to {
-    offset-distance: 100%;
-  }
-}
-.yolda {
-  animation: yol-al 9s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
-  offset-rotate: 0deg;
-}

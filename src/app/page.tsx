@@ -3,30 +3,18 @@ import { ArrowRight } from "lucide-react";
 import { Hero } from "@/components/hero";
 import { Kapsayici, SectionHead } from "@/components/section-head";
 import { ServiceCard } from "@/components/service-card";
-import { StatCounter } from "@/components/stat-counter";
 import { StepsHowItWorks } from "@/components/steps-how-it-works";
 import { LogoCloud, Testimonials } from "@/components/logo-cloud";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { CtaBand } from "@/components/cta-band";
 import { Reveal } from "@/components/reveal";
 import { Ikon } from "@/components/ikon";
-import { hizmetler, nedenBiz, rakamlar, sss } from "@/lib/site";
+import { hizmetler, nedenBiz, sss } from "@/lib/site";
 
 export default function AnaSayfa() {
   return (
     <>
       <Hero />
-
-      {/* Rakamlar */}
-      <section aria-label="Rakamlarla Demtur" className="border-b border-cizgi bg-white">
-        <Kapsayici className="grid grid-cols-2 gap-y-10 py-12 lg:grid-cols-4">
-          {rakamlar.map((r, i) => (
-            <div key={r.etiket} className={`px-2 sm:px-6 ${i % 2 ? "border-l border-cizgi" : ""} ${i === 2 ? "lg:border-l" : ""}`}>
-              <StatCounter {...r} />
-            </div>
-          ))}
-        </Kapsayici>
-      </section>
 
       {/* Hizmetler */}
       <section className="bg-white py-20 sm:py-24">

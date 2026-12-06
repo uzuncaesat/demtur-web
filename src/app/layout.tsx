@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   robots: site.ornekIcerik ? { index: false, follow: false } : { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#0d2847" };
+export const viewport: Viewport = { themeColor: "#0b3d45" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

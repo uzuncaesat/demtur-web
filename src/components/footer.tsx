@@ -8,16 +8,16 @@ const SOSYAL_AD: Record<string, string> = { instagram: "Instagram", linkedin: "L
 export function Footer() {
   const sosyal = Object.entries(site.sosyal).filter(([, url]) => url);
   return (
-    <footer className="bg-lacivert-koyu text-[15px] text-white/70">
+    <footer className="bg-petrol-koyu text-[15px] text-white/70">
       <div className="mx-auto grid max-w-sayfa gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
         <div className="flex flex-col gap-4">
-          <Logo ters />
+          <Logo ters className="h-14 w-auto" />
           <p className="max-w-xs leading-relaxed">{site.aciklama}</p>
           {sosyal.length ? (
             <ul className="flex gap-4">
               {sosyal.map(([ad, url]) => (
                 <li key={ad}>
-                  <a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:text-turuncu">
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:text-gunes">
                     {SOSYAL_AD[ad] ?? ad}
                   </a>
                 </li>
@@ -44,15 +44,15 @@ export function Footer() {
         <div className="flex flex-col gap-4">
           <p className="font-baslik text-[16px] font-bold text-white">İletişim</p>
           <a href={`tel:${site.telefonHref}`} className="flex gap-3 hover:text-white">
-            <Phone className="mt-0.5 h-5 w-5 shrink-0 text-turuncu" aria-hidden="true" />
+            <Phone className="mt-0.5 h-5 w-5 shrink-0 text-gunes" aria-hidden="true" />
             <span className="rakam">{site.telefon}</span>
           </a>
           <a href={`mailto:${site.eposta}`} className="flex gap-3 hover:text-white">
-            <Mail className="mt-0.5 h-5 w-5 shrink-0 text-turuncu" aria-hidden="true" />
+            <Mail className="mt-0.5 h-5 w-5 shrink-0 text-gunes" aria-hidden="true" />
             {site.eposta}
           </a>
           <p className="flex gap-3">
-            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-turuncu" aria-hidden="true" />
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gunes" aria-hidden="true" />
             {site.adres}
           </p>
         </div>

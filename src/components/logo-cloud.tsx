@@ -34,10 +34,10 @@ export function Testimonials({ adet }: { adet?: number }) {
     <ul className="grid gap-6 md:grid-cols-3">
       {referanslar.gorusler.slice(0, adet).map((g, i) => (
         <Reveal as="li" key={g.kisi} gecikme={i * 0.08} className="flex h-full flex-col gap-5 rounded-2xl border border-cizgi bg-white p-7">
-          <Quote className="h-8 w-8 text-turuncu" aria-hidden="true" />
+          <Quote className="h-8 w-8 text-gunes" aria-hidden="true" />
           <blockquote className="flex-1 text-[16.5px] leading-relaxed text-metin">“{g.metin}”</blockquote>
           <p className="border-t border-cizgi pt-4 text-[14.5px]">
-            <span className="block font-bold text-lacivert">{g.kisi}</span>
+            <span className="block font-bold text-petrol">{g.kisi}</span>
             <span className="text-soluk">{g.kurum}</span>
           </p>
         </Reveal>

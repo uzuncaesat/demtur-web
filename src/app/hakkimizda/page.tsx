@@ -50,11 +50,11 @@ export default function Hakkimizda() {
             </Reveal>
           </div>
           <Reveal gecikme={0.1}>
-            <ol className="relative flex flex-col gap-7 border-l-2 border-dashed border-turuncu/60 pl-8">
+            <ol className="relative flex flex-col gap-7 border-l-2 border-dashed border-gunes/60 pl-8">
               {tarihce.map((t) => (
                 <li key={t.yil} className="relative">
-                  <span aria-hidden="true" className="absolute -left-[41px] top-1 h-4 w-4 rounded-full border-4 border-white bg-lacivert shadow-[0_0_0_2px_#f28c28]" />
-                  <p className="rakam font-baslik text-[22px] font-extrabold text-lacivert">{t.yil}</p>
+                  <span aria-hidden="true" className="absolute -left-[41px] top-1 h-4 w-4 rounded-full border-4 border-white bg-petrol shadow-[0_0_0_2px_#f2b632]" />
+                  <p className="rakam font-baslik text-[22px] font-extrabold text-petrol">{t.yil}</p>
                   <p className="mt-1 text-[16px] text-soluk">{t.metin}</p>
                 </li>
               ))}
@@ -71,15 +71,15 @@ export default function Hakkimizda() {
             { ikon: Compass, ad: "Vizyonumuz", metin: `${site.sehir} ve çevresinde güvenlik ve dakiklikte ilk akla gelen servis firması olmak; teknolojiyi sahadaki her araca taşımak.` },
           ].map(({ ikon: I, ad, metin }, i) => (
             <Reveal key={ad} gecikme={i * 0.08} className="flex flex-col gap-4 rounded-2xl bg-white p-8 ring-1 ring-cizgi">
-              <I className="h-9 w-9 text-turuncu-koyu" strokeWidth={1.8} aria-hidden="true" />
-              <h2 className="text-[26px] font-extrabold text-lacivert">{ad}</h2>
+              <I className="h-9 w-9 text-gunes-koyu" strokeWidth={1.8} aria-hidden="true" />
+              <h2 className="text-[26px] font-extrabold text-petrol">{ad}</h2>
               <p className="text-[17px] leading-relaxed text-soluk">{metin}</p>
             </Reveal>
           ))}
-          <Reveal className="grid gap-6 rounded-2xl bg-lacivert p-8 text-white md:col-span-2 md:grid-cols-3">
+          <Reveal className="grid gap-6 rounded-2xl bg-petrol p-8 text-white md:col-span-2 md:grid-cols-3">
             {DEGERLER.map((d) => (
               <div key={d.ad} className="flex flex-col gap-2">
-                <h3 className="text-[20px] font-bold text-turuncu">{d.ad}</h3>
+                <h3 className="text-[20px] font-bold text-gunes">{d.ad}</h3>
                 <p className="text-[15.5px] leading-relaxed text-white/75">{d.metin}</p>
               </div>
             ))}
@@ -101,8 +101,8 @@ export default function Hakkimizda() {
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {ekip.map((e, i) => (
               <Reveal as="li" key={e.rol} gecikme={i * 0.06} className="flex flex-col gap-2 rounded-2xl border border-cizgi p-6">
-                <span className="rakam font-baslik text-[32px] font-extrabold text-turuncu-koyu">{e.sayi}</span>
-                <h3 className="text-[18px] font-bold text-lacivert">{e.rol}</h3>
+                <span className="rakam font-baslik text-[32px] font-extrabold text-gunes-koyu">{e.sayi}</span>
+                <h3 className="text-[18px] font-bold text-petrol">{e.rol}</h3>
                 <p className="text-[15px] text-soluk">{e.metin}</p>
               </Reveal>
             ))}

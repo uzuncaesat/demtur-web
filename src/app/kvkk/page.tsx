@@ -16,8 +16,8 @@ export default function Kvkk() {
       <PageHero yol="KVKK" ust="Yasal" baslik="KVKK Aydınlatma Metni" aciklama="6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında bilgilendirme." />
       <section className="bg-white py-16">
         <Kapsayici className="max-w-3xl">
-          <div className="flex flex-col gap-5 text-[16.5px] leading-relaxed text-metin [&_h2]:mt-5 [&_h2]:text-[22px] [&_h2]:font-extrabold [&_h2]:text-lacivert">
-            <p className="rounded-lg bg-turuncu-acik px-4 py-3 text-[14.5px] font-semibold text-turuncu-koyu">
+          <div className="flex flex-col gap-5 text-[16.5px] leading-relaxed text-metin [&_h2]:mt-5 [&_h2]:text-[22px] [&_h2]:font-extrabold [&_h2]:text-petrol">
+            <p className="rounded-lg bg-gunes-acik px-4 py-3 text-[14.5px] font-semibold text-gunes-koyu">
               Taslak metin. Yayından önce hukuk danışmanınızın kontrolünden geçmelidir.
             </p>
             <p>

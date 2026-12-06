@@ -29,7 +29,7 @@ export default function Referanslar() {
           <Reveal>
             <ul className="flex flex-wrap gap-2.5" aria-label="Sektörler">
               {referanslar.sektorler.map((s) => (
-                <li key={s} className="rounded-full bg-lacivert-acik px-4 py-2 text-[14.5px] font-bold text-lacivert">{s}</li>
+                <li key={s} className="rounded-full bg-petrol-acik px-4 py-2 text-[14.5px] font-bold text-petrol">{s}</li>
               ))}
             </ul>
           </Reveal>

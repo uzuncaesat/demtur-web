@@ -36,23 +36,23 @@ export default function Iletisim() {
                 <a
                   href={k.href}
                   {...(k.dis ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="flex items-center gap-4 rounded-2xl bg-white p-5 ring-1 ring-cizgi transition hover:ring-lacivert/30"
+                  className="flex items-center gap-4 rounded-2xl bg-white p-5 ring-1 ring-cizgi transition hover:ring-petrol/30"
                 >
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-lacivert text-white" aria-hidden="true">{k.ikon}</span>
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-petrol text-white" aria-hidden="true">{k.ikon}</span>
                   <span className="flex min-w-0 flex-col">
                     <span className="text-[13.5px] font-semibold text-soluk">{k.ad}</span>
-                    <span className="rakam truncate text-[17px] font-bold text-lacivert">{k.deger}</span>
+                    <span className="rakam truncate text-[17px] font-bold text-petrol">{k.deger}</span>
                   </span>
                 </a>
               </Reveal>
             ))}
             <Reveal className="flex flex-col gap-4 rounded-2xl bg-white p-6 ring-1 ring-cizgi">
               <p className="flex gap-3 text-[15.5px] text-metin">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-turuncu-koyu" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gunes-koyu" aria-hidden="true" />
                 {site.adres}
               </p>
               <div className="flex gap-3">
-                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-turuncu-koyu" aria-hidden="true" />
+                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-gunes-koyu" aria-hidden="true" />
                 <dl className="grid flex-1 grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[15px]">
                   {site.calismaSaatleri.map((c) => (
                     <div key={c.gun} className="contents">
@@ -76,7 +76,7 @@ export default function Iletisim() {
 
           <Reveal gecikme={0.08}>
             <div id="teklif" className="scroll-mt-28 rounded-2xl bg-white p-6 ring-1 ring-cizgi sm:p-9">
-              <h2 className="text-[26px] font-extrabold text-lacivert sm:text-[30px]">Teklif / servis talep formu</h2>
+              <h2 className="text-[26px] font-extrabold text-petrol sm:text-[30px]">Teklif / servis talep formu</h2>
               <p className="mb-7 mt-2 text-[16px] text-soluk">Yıldızlı alanlar zorunlu. Ne kadar ayrıntı verirseniz teklif o kadar net olur.</p>
               <ContactForm />
             </div>

@@ -10,13 +10,13 @@ import { hizmetler } from "@/lib/site";
 const BOS: FormDurumu = { sonuc: "bos" };
 
 const girdi =
-  "w-full rounded-lg border border-cizgi bg-white px-4 py-3 text-[16px] text-metin outline-none transition placeholder:text-soluk/60 focus:border-lacivert focus:ring-4 focus:ring-lacivert/10 aria-[invalid=true]:border-red-600";
+  "w-full rounded-lg border border-cizgi bg-white px-4 py-3 text-[16px] text-metin outline-none transition placeholder:text-soluk/60 focus:border-petrol focus:ring-4 focus:ring-petrol/10 aria-[invalid=true]:border-red-600";
 
 function Alan({ ad, etiket, hata, genis, zorunlu, children }: { ad: string; etiket: string; hata?: string; genis?: boolean; zorunlu?: boolean; children: React.ReactNode }) {
   return (
     <div className={`flex min-w-0 flex-col gap-1.5 ${genis ? "sm:col-span-2" : ""}`}>
       <label htmlFor={ad} className="text-[14.5px] font-bold text-metin">
-        {etiket} {zorunlu ? <span className="text-turuncu-koyu" aria-hidden="true">*</span> : <span className="font-medium text-soluk">(isteğe bağlı)</span>}
+        {etiket} {zorunlu ? <span className="text-gunes-koyu" aria-hidden="true">*</span> : <span className="font-medium text-soluk">(isteğe bağlı)</span>}
       </label>
       {children}
       {hata ? <p id={`${ad}-hata`} className="text-[14px] font-semibold text-red-700">{hata}</p> : null}
@@ -35,7 +35,7 @@ export function ContactForm() {
     return (
       <div role="status" className="flex flex-col items-start gap-4 rounded-2xl border border-basari/30 bg-basari/5 p-8">
         <CheckCircle2 className="h-10 w-10 text-basari" aria-hidden="true" />
-        <h3 className="text-[22px] font-bold text-lacivert">Talebiniz bize ulaştı</h3>
+        <h3 className="text-[22px] font-bold text-petrol">Talebiniz bize ulaştı</h3>
         <p className="text-[16px] text-soluk">Aynı iş günü içinde sizi arayacağız. Acil durumlar için WhatsApp ya da telefonla da ulaşabilirsiniz.</p>
       </div>
     );
@@ -79,10 +79,10 @@ export function ContactForm() {
 
       <div className="flex flex-col gap-1 sm:col-span-2">
         <label className="flex items-start gap-3 text-[14.5px] text-soluk">
-          <input type="checkbox" name="kvkk" className="mt-0.5 h-5 w-5 shrink-0 accent-lacivert" aria-invalid={!!h.kvkk} />
+          <input type="checkbox" name="kvkk" className="mt-0.5 h-5 w-5 shrink-0 accent-petrol" aria-invalid={!!h.kvkk} />
           <span>
             Bilgilerimin bu talep için işlenmesine ilişkin{" "}
-            <Link href="/kvkk" className="font-bold text-lacivert underline underline-offset-2">aydınlatma metnini</Link> okudum.
+            <Link href="/kvkk" className="font-bold text-petrol underline underline-offset-2">aydınlatma metnini</Link> okudum.
           </span>
         </label>
         {h.kvkk ? <p className="text-[14px] font-semibold text-red-700">{h.kvkk}</p> : null}
@@ -94,8 +94,8 @@ export function ContactForm() {
         </p>
       ) : null}
       {durum.sonuc === "ayarsiz" || durum.sonuc === "hata" ? (
-        <p role="status" className="flex gap-3 rounded-lg border border-turuncu-koyu/30 bg-turuncu-acik px-4 py-3 text-[15px] text-metin sm:col-span-2">
-          <Info className="mt-0.5 h-5 w-5 shrink-0 text-turuncu-koyu" aria-hidden="true" />
+        <p role="status" className="flex gap-3 rounded-lg border border-gunes-koyu/30 bg-gunes-acik px-4 py-3 text-[15px] text-metin sm:col-span-2">
+          <Info className="mt-0.5 h-5 w-5 shrink-0 text-gunes-koyu" aria-hidden="true" />
           {durum.sonuc === "ayarsiz"
             ? "Önizleme: form doğru dolduruldu ama e-posta gönderimi henüz ayarlanmadı, talebiniz iletilmedi. Lütfen WhatsApp'tan yazın."
             : "Talebiniz şu an gönderilemedi. Lütfen WhatsApp'tan yazın ya da bizi arayın."}
@@ -106,7 +106,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={bekliyor}
-          className="rounded-lg bg-lacivert px-7 py-4 text-[16px] font-extrabold text-white transition-colors hover:bg-lacivert-orta disabled:opacity-60"
+          className="rounded-lg bg-petrol px-7 py-4 text-[16px] font-extrabold text-white transition-colors hover:bg-petrol-orta disabled:opacity-60"
         >
           {bekliyor ? "Gönderiliyor…" : "Teklif talebini gönder"}
         </button>

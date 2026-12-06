@@ -19,11 +19,11 @@ export function StatCounter({ deger, sonek = "", etiket, ters = false }: { deger
   const metin = `${deger.toLocaleString("tr-TR")}${sonek}`;
   return (
     <div className="flex flex-col gap-1">
-      <span ref={ref} className={`rakam font-baslik text-[40px] font-extrabold leading-none sm:text-[48px] ${ters ? "text-white" : "text-lacivert"}`}>
+      <span ref={ref} className={`rakam font-baslik text-[40px] font-extrabold leading-none sm:text-[48px] ${ters ? "text-white" : "text-petrol"}`}>
         <span className="sr-only">{metin}</span>
         <span aria-hidden="true">
           {n.toLocaleString("tr-TR")}
-          <span className="text-turuncu">{sonek}</span>
+          <span className="text-gunes">{sonek}</span>
         </span>
       </span>
       <span className={`text-[15px] font-semibold ${ters ? "text-white/65" : "text-soluk"}`}>{etiket}</span>

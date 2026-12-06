@@ -18,7 +18,7 @@ export async function formuGonder(konu: string, alanlar: [string, string][], yan
   const alici = process.env.FORM_ALICI;
   if (!anahtar || !alici) return "ayarsiz";
 
-  const html = `<h2 style="font-family:sans-serif;color:#0d2847">${kacir(konu)}</h2>
+  const html = `<h2 style="font-family:sans-serif;color:#0b3d45">${kacir(konu)}</h2>
 <table style="font-family:sans-serif;font-size:14px;border-collapse:collapse">${alanlar
     .map(([a, d]) => `<tr><td style="padding:6px 16px 6px 0;color:#566476;vertical-align:top">${kacir(a)}</td><td style="padding:6px 0;white-space:pre-wrap">${kacir(d || "—")}</td></tr>`)
     .join("")}</table>`;

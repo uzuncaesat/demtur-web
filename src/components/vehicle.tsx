@@ -11,16 +11,16 @@ export function VehicleSilhouette({ boy, className = "" }: { boy: number; classN
   const camG = (W - 70 - 22) / pencere;
   return (
     <svg viewBox={`0 0 ${W + 4} ${H + 40}`} style={{ width: `${(boy / 12) * 100}%` }} className={className} role="img" aria-label={`Yaklaşık ${String(boy).replace(".", ",")} metre uzunluğunda araç`}>
-      <ellipse cx={W / 2} cy={H + 30} rx={W / 2} ry="5" fill="#0d2847" opacity="0.08" />
-      <rect x="2" y="8" width={W} height={H} rx="16" fill="#0d2847" />
-      <path d={`M2 30 Q2 8 26 8 L54 8 L54 ${8 + H * 0.56} L2 ${8 + H * 0.56}z`} fill="#24507f" />
+      <ellipse cx={W / 2} cy={H + 30} rx={W / 2} ry="5" fill="#0b3d45" opacity="0.08" />
+      <rect x="2" y="8" width={W} height={H} rx="16" fill="#0b3d45" />
+      <path d={`M2 30 Q2 8 26 8 L54 8 L54 ${8 + H * 0.56} L2 ${8 + H * 0.56}z`} fill="#1a6a72" />
       {Array.from({ length: pencere }, (_, i) => (
-        <rect key={i} x={70 + i * camG} y="22" width={camG - 7} height={H * 0.4} rx="5" fill="#24507f" />
+        <rect key={i} x={70 + i * camG} y="22" width={camG - 7} height={H * 0.4} rx="5" fill="#1a6a72" />
       ))}
-      <rect x="2" y={8 + H * 0.68} width={W} height="7" fill="#f28c28" />
+      <rect x="2" y={8 + H * 0.68} width={W} height="7" fill="#f2b632" />
       {[0.2, 0.8].map((k) => (
         <g key={k}>
-          <circle cx={W * k} cy={H + 12} r="17" fill="#081a30" />
+          <circle cx={W * k} cy={H + 12} r="17" fill="#072a30" />
           <circle cx={W * k} cy={H + 12} r="7" fill="#94a3b8" />
         </g>
       ))}

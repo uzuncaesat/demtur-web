@@ -30,8 +30,8 @@ export default function Hizmetler() {
           <ul className="flex gap-2 overflow-x-auto py-3">
             {hizmetler.map((h) => (
               <li key={h.slug} className="shrink-0">
-                <a href={`#${h.slug}`} className="inline-flex items-center gap-2 rounded-full border border-cizgi px-4 py-2 text-[14.5px] font-bold text-lacivert hover:border-lacivert/40 hover:bg-zemin">
-                  <Ikon ad={h.ikon} className="h-4 w-4 text-turuncu-koyu" />
+                <a href={`#${h.slug}`} className="inline-flex items-center gap-2 rounded-full border border-cizgi px-4 py-2 text-[14.5px] font-bold text-petrol hover:border-petrol/40 hover:bg-zemin">
+                  <Ikon ad={h.ikon} className="h-4 w-4 text-gunes-koyu" />
                   {h.ad}
                 </a>
               </li>
@@ -45,12 +45,12 @@ export default function Hizmetler() {
           <Kapsayici className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[1.3fr_1fr]">
             <Reveal className="flex flex-col gap-6">
               <div className="flex items-center gap-4">
-                <span className="grid h-14 w-14 place-items-center rounded-xl bg-lacivert text-white">
+                <span className="grid h-14 w-14 place-items-center rounded-xl bg-petrol text-white">
                   <Ikon ad={h.ikon} className="h-7 w-7" />
                 </span>
-                <span className="rakam font-baslik text-[15px] font-bold text-turuncu-koyu">0{i + 1} / 0{hizmetler.length}</span>
+                <span className="rakam font-baslik text-[15px] font-bold text-gunes-koyu">0{i + 1} / 0{hizmetler.length}</span>
               </div>
-              <h2 className="text-[32px] font-extrabold leading-tight text-lacivert sm:text-[40px]">{h.ad}</h2>
+              <h2 className="text-[32px] font-extrabold leading-tight text-petrol sm:text-[40px]">{h.ad}</h2>
               <p className="text-[18px] leading-relaxed text-soluk">{h.giris}</p>
               <ul className="grid gap-3 sm:grid-cols-2">
                 {h.maddeler.map((m) => (
@@ -61,16 +61,16 @@ export default function Hizmetler() {
                 ))}
               </ul>
             </Reveal>
-            <Reveal gecikme={0.1} className="self-start rounded-2xl border border-cizgi bg-white p-7 shadow-[0_24px_48px_-36px_rgba(13,40,71,0.5)]">
+            <Reveal gecikme={0.1} className="self-start rounded-2xl border border-cizgi bg-white p-7 shadow-[0_24px_48px_-36px_rgba(11,61,69,0.5)]">
               <h3 className="text-[13px] font-bold uppercase tracking-[0.12em] text-soluk">Kimler için</h3>
               <ul className="mt-4 flex flex-col divide-y divide-cizgi">
                 {h.kimler.map((k) => (
-                  <li key={k} className="py-3 text-[16px] font-semibold text-lacivert">{k}</li>
+                  <li key={k} className="py-3 text-[16px] font-semibold text-petrol">{k}</li>
                 ))}
               </ul>
               <Link
                 href="/iletisim#teklif"
-                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-turuncu px-5 py-3.5 text-[16px] font-extrabold text-lacivert-koyu hover:bg-[#f59b45]"
+                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gunes px-5 py-3.5 text-[16px] font-extrabold text-petrol-koyu hover:bg-[#f5c457]"
               >
                 {h.ad} için teklif al <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>

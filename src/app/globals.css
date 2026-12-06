@@ -24,7 +24,7 @@ html {
   }
 
   :focus-visible {
-    outline: 3px solid theme(--color-turuncu);
+    outline: 3px solid theme(--color-gunes);
     outline-offset: 2px;
     border-radius: 4px;
   }

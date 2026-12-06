@@ -9,16 +9,16 @@ export const contentType = "image/png";
 export default function OgGorsel() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#0d2847", padding: 72, color: "white" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#0b3d45", padding: 72, color: "white" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div style={{ width: 64, height: 64, borderRadius: 16, background: "#f28c28" }} />
+          <div style={{ width: 64, height: 64, borderRadius: 16, background: "#f2b632" }} />
           <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: 2 }}>DEMTUR</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 68, fontWeight: 800, lineHeight: 1.1 }}>Personel ve Öğrenci Servisi</div>
           <div style={{ fontSize: 32, color: "rgba(255,255,255,0.75)" }}>Sigortalı araçlar · GPS ile canlı takip · Belgeli şoförler</div>
         </div>
-        <div style={{ display: "flex", height: 10, width: 220, background: "#f28c28", borderRadius: 5 }} />
+        <div style={{ display: "flex", height: 10, width: 220, background: "#f2b632", borderRadius: 5 }} />
       </div>
     ),
     size

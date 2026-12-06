@@ -27,7 +27,7 @@ export default function Sss() {
         <Kapsayici className="flex max-w-4xl flex-col gap-12">
           {kategoriler.map((k) => (
             <Reveal key={k} className="flex flex-col gap-5">
-              <h2 className="text-[24px] font-extrabold text-lacivert">{k}</h2>
+              <h2 className="text-[24px] font-extrabold text-petrol">{k}</h2>
               <FaqAccordion sorular={sss.filter((s) => s.kategori === k)} />
             </Reveal>
           ))}

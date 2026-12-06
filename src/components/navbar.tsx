@@ -14,12 +14,12 @@ const SOSYAL_AD: Record<string, string> = { instagram: "Instagram", linkedin: "L
 function UstSerit({ seffaf }: { seffaf: boolean }) {
   const sosyal = Object.entries(site.sosyal).filter(([, u]) => u);
   const hap = `inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12.5px] font-semibold transition-colors ${
-    seffaf ? "border-white/60 text-white hover:bg-white hover:text-lacivert" : "border-white/25 text-white/90 hover:border-white hover:text-white"
+    seffaf ? "border-white/60 text-white hover:bg-white hover:text-petrol" : "border-white/25 text-white/90 hover:border-white hover:text-white"
   }`;
   return (
-    <div className={seffaf ? "" : "bg-lacivert-koyu"}>
+    <div className={seffaf ? "" : "bg-petrol-koyu"}>
       {site.ornekIcerik ? (
-        <p className="bg-turuncu-acik px-5 py-1.5 text-center text-[12.5px] font-semibold text-turuncu-koyu">
+        <p className="bg-gunes-acik px-5 py-1.5 text-center text-[12.5px] font-semibold text-gunes-koyu">
           Önizleme sürümü: iletişim bilgileri, rakamlar, referanslar ve müşteri görüşleri örnektir.
         </p>
       ) : null}
@@ -77,11 +77,11 @@ export function Navbar() {
           </div>
         ) : null}
 
-        <div className={`transition-[background-color,box-shadow] duration-300 ${yuzen ? "bg-transparent" : "bg-white shadow-[0_1px_0_#e1e6ed,0_8px_24px_-16px_rgba(13,40,71,0.25)]"}`}>
+        <div className={`transition-[background-color,box-shadow] duration-300 ${yuzen ? "bg-transparent" : "bg-white shadow-[0_1px_0_#e1e6ed,0_8px_24px_-16px_rgba(11,61,69,0.25)]"}`}>
           <div className={`mx-auto max-w-sayfa transition-[padding] duration-300 ${yuzen ? "px-3 pt-1 sm:px-5" : "px-0"}`}>
             <div
               className={`flex items-center gap-6 px-5 transition-all duration-300 sm:px-6 ${
-                yuzen ? "h-[84px] rounded-2xl bg-white shadow-[0_20px_50px_-20px_rgba(8,26,48,0.55)]" : "h-[72px] rounded-none"
+                yuzen ? "h-[84px] rounded-2xl bg-white shadow-[0_20px_50px_-20px_rgba(7,42,48,0.55)]" : "h-[72px] rounded-none"
               }`}
             >
               <Link href="/" aria-label={`${site.ad} ana sayfa`} className="shrink-0">
@@ -95,10 +95,10 @@ export function Navbar() {
                       <Link
                         href={m.href}
                         aria-current={aktif(m.href) ? "page" : undefined}
-                        className="relative whitespace-nowrap rounded-md px-2.5 py-2 text-[15px] font-semibold text-soluk transition-colors hover:text-lacivert aria-[current=page]:text-lacivert"
+                        className="relative whitespace-nowrap rounded-md px-2.5 py-2 text-[15px] font-semibold text-soluk transition-colors hover:text-petrol aria-[current=page]:text-petrol"
                       >
                         {m.ad}
-                        {aktif(m.href) ? <span className="absolute inset-x-2.5 -bottom-1 h-[3px] rounded-full bg-turuncu" /> : null}
+                        {aktif(m.href) ? <span className="absolute inset-x-2.5 -bottom-1 h-[3px] rounded-full bg-gunes" /> : null}
                       </Link>
                     </li>
                   ))}
@@ -106,8 +106,8 @@ export function Navbar() {
               </nav>
 
               <div className="ml-auto flex items-center gap-2 xl:ml-2">
-                <a href={`tel:${site.telefonHref}`} className="hidden items-center gap-2.5 whitespace-nowrap rounded-lg px-2 py-1 text-lacivert md:flex xl:hidden 2xl:flex">
-                  <Phone className="h-7 w-7 text-turuncu-koyu" strokeWidth={1.6} aria-hidden="true" />
+                <a href={`tel:${site.telefonHref}`} className="hidden items-center gap-2.5 whitespace-nowrap rounded-lg px-2 py-1 text-petrol md:flex xl:hidden 2xl:flex">
+                  <Phone className="h-7 w-7 text-gunes-koyu" strokeWidth={1.6} aria-hidden="true" />
                   <span className="flex flex-col leading-tight">
                     <span className="text-[11.5px] font-semibold text-soluk">Operasyon hattı</span>
                     <span className="rakam text-[16px] font-extrabold">{site.telefon}</span>
@@ -115,7 +115,7 @@ export function Navbar() {
                 </a>
                 <Link
                   href="/iletisim#teklif"
-                  className="hidden whitespace-nowrap rounded-lg bg-turuncu px-4 py-2.5 text-[15px] font-extrabold text-lacivert-koyu transition-colors hover:bg-[#f59b45] sm:inline-flex"
+                  className="hidden whitespace-nowrap rounded-lg bg-gunes px-4 py-2.5 text-[15px] font-extrabold text-petrol-koyu transition-colors hover:bg-[#f5c457] sm:inline-flex"
                 >
                   Teklif Al
                 </Link>
@@ -125,7 +125,7 @@ export function Navbar() {
                   aria-expanded={acik}
                   aria-controls="mobil-menu"
                   aria-label={acik ? "Menüyü kapat" : "Menüyü aç"}
-                  className="grid h-11 w-11 place-items-center rounded-lg text-lacivert hover:bg-zemin xl:hidden"
+                  className="grid h-11 w-11 place-items-center rounded-lg text-petrol hover:bg-zemin xl:hidden"
                 >
                   {acik ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
                 </button>
@@ -150,17 +150,17 @@ export function Navbar() {
                       <Link
                         href={m.href}
                         aria-current={aktif(m.href) ? "page" : undefined}
-                        className="flex items-center justify-between border-b border-cizgi py-3.5 text-[17px] font-semibold text-metin aria-[current=page]:text-turuncu-koyu"
+                        className="flex items-center justify-between border-b border-cizgi py-3.5 text-[17px] font-semibold text-metin aria-[current=page]:text-gunes-koyu"
                       >
                         {m.ad}
                       </Link>
                     </li>
                   ))}
                   <li className="flex flex-col gap-2 pb-2 pt-4 sm:flex-row">
-                    <Link href="/iletisim#teklif" className="rounded-lg bg-turuncu px-4 py-3 text-center text-[16px] font-extrabold text-lacivert-koyu">
+                    <Link href="/iletisim#teklif" className="rounded-lg bg-gunes px-4 py-3 text-center text-[16px] font-extrabold text-petrol-koyu">
                       Teklif Al
                     </Link>
-                    <a href={`tel:${site.telefonHref}`} className="rounded-lg border border-cizgi px-4 py-3 text-center text-[16px] font-bold text-lacivert">
+                    <a href={`tel:${site.telefonHref}`} className="rounded-lg border border-cizgi px-4 py-3 text-center text-[16px] font-bold text-petrol">
                       <span className="rakam">{site.telefon}</span>
                     </a>
                   </li>

@@ -6,12 +6,12 @@ export function SectionHead({
   return (
     <Reveal className={`flex max-w-2xl flex-col gap-3 ${ortala ? "mx-auto items-center text-center" : ""}`}>
       {ust ? (
-        <p className={`flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] ${ters ? "text-turuncu" : "text-turuncu-koyu"}`}>
-          <span aria-hidden="true" className="h-[3px] w-6 rounded-full bg-turuncu" />
+        <p className={`flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] ${ters ? "text-gunes" : "text-turkuaz-koyu"}`}>
+          <span aria-hidden="true" className="h-[3px] w-6 rounded-full bg-gunes" />
           {ust}
         </p>
       ) : null}
-      <H className={`text-[30px] font-extrabold leading-[1.12] sm:text-[38px] ${ters ? "text-white" : "text-lacivert"}`}>{baslik}</H>
+      <H className={`text-[30px] font-extrabold leading-[1.12] sm:text-[38px] ${ters ? "text-white" : "text-petrol"}`}>{baslik}</H>
       {aciklama ? <p className={`text-[17px] leading-relaxed ${ters ? "text-white/70" : "text-soluk"}`}>{aciklama}</p> : null}
     </Reveal>
   );

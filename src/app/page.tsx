@@ -22,7 +22,7 @@ export default function AnaSayfa() {
           <div className="flex flex-col gap-6">
             <SectionHead ust={site.ad} baslik="Güvenli, dakik ve kayıt altında taşımacılık" aciklama={`${site.kurulusYili}'dan bu yana ${site.sehir}'nin fabrikalarına ve okullarına servis hizmeti veriyoruz. Her aracımız izlenir, her şoförümüz belgelidir, her sefer kayıt altındadır.`} />
             <Reveal>
-              <Link href="/hakkimizda" className="inline-flex items-center gap-2 text-[16px] font-bold text-lacivert hover:text-turuncu-koyu">
+              <Link href="/hakkimizda" className="inline-flex items-center gap-2 text-[16px] font-bold text-petrol hover:text-gunes-koyu">
                 Bizi tanıyın <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
             </Reveal>
@@ -38,20 +38,20 @@ export default function AnaSayfa() {
       </section>
 
       {/* Neden biz */}
-      <section className="bg-lacivert py-20 text-white sm:py-24">
+      <section className="bg-petrol py-20 text-white sm:py-24">
         <Kapsayici className="grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="flex flex-col gap-8">
             <SectionHead ters ust="Neden Demtur" baslik="Güvenliği sözle değil, sistemle sağlıyoruz" aciklama="Her araç izlenir, her belge takip edilir, her şoför kontrolden geçer. Kurumunuz da bu kayıtları görebilir." />
             <Reveal>
-              <Link href="/guvenlik" className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3.5 text-[16px] font-bold text-lacivert hover:bg-turuncu-acik">
+              <Link href="/guvenlik" className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3.5 text-[16px] font-bold text-petrol hover:bg-gunes-acik">
                 Güvenlik ve takip <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
             </Reveal>
           </div>
           <ul className="grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2">
             {nedenBiz.map((n, i) => (
-              <Reveal as="li" key={n.baslik} gecikme={(i % 2) * 0.08} className="flex flex-col gap-3 bg-lacivert p-7">
-                <Ikon ad={n.ikon} className="h-8 w-8 text-turuncu" />
+              <Reveal as="li" key={n.baslik} gecikme={(i % 2) * 0.08} className="flex flex-col gap-3 bg-petrol p-7">
+                <Ikon ad={n.ikon} className="h-8 w-8 text-gunes" />
                 <h3 className="text-[19px] font-bold">{n.baslik}</h3>
                 <p className="text-[15.5px] leading-relaxed text-white/70">{n.metin}</p>
               </Reveal>
@@ -73,7 +73,7 @@ export default function AnaSayfa() {
         <Kapsayici className="flex flex-col gap-12">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHead ust="Referanslar" baslik="Bize her sabah güvenen kurumlar" />
-            <Link href="/referanslar" className="inline-flex shrink-0 items-center gap-2 text-[16px] font-bold text-lacivert hover:text-turuncu-koyu">
+            <Link href="/referanslar" className="inline-flex shrink-0 items-center gap-2 text-[16px] font-bold text-petrol hover:text-gunes-koyu">
               Tüm referanslar <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
           </div>
@@ -88,7 +88,7 @@ export default function AnaSayfa() {
           <div className="flex flex-col gap-6">
             <SectionHead ust="Sık sorulanlar" baslik="Aklınıza takılanlar" aciklama="Burada olmayan bir sorunuz varsa bizi arayın ya da WhatsApp'tan yazın." />
             <Reveal>
-              <Link href="/sss" className="inline-flex items-center gap-2 text-[16px] font-bold text-lacivert hover:text-turuncu-koyu">
+              <Link href="/sss" className="inline-flex items-center gap-2 text-[16px] font-bold text-petrol hover:text-gunes-koyu">
                 Tüm sorular <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
             </Reveal>

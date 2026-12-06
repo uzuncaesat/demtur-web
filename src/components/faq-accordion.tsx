@@ -20,10 +20,10 @@ export function FaqAccordion({ sorular }: { sorular: { soru: string; cevap: stri
                 aria-expanded={acikMi}
                 aria-controls={`${id}-p${i}`}
                 onClick={() => setAcik(acikMi ? null : i)}
-                className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left font-sans text-[17px] font-bold text-lacivert transition-colors hover:bg-zemin"
+                className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left font-sans text-[17px] font-bold text-petrol transition-colors hover:bg-zemin"
               >
                 {s.soru}
-                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-all ${acikMi ? "rotate-45 bg-turuncu text-lacivert-koyu" : "bg-zemin text-lacivert"}`}>
+                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-all ${acikMi ? "rotate-45 bg-gunes text-petrol-koyu" : "bg-zemin text-petrol"}`}>
                   <Plus className="h-4 w-4" strokeWidth={2.6} aria-hidden="true" />
                 </span>
               </button>

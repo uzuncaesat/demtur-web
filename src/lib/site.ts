@@ -3,8 +3,8 @@
   Firmadan bilgiler geldikçe yalnızca burayı düzenleyin.
 
   ÖNEMLİ: Aşağıdaki iletişim bilgileri, rakamlar, referanslar ve müşteri görüşleri ÖRNEKTİR.
-  Gerçek bilgiler girilince `ornekIcerik` değerini false yapın; sayfanın üstündeki
-  "önizleme" uyarısı kalkar. Örnek müşteri görüşleriyle site yayına alınmamalıdır.
+  Gerçek bilgiler girilince `ornekIcerik` değerini false yapın; o zamana kadar arama motorları
+  siteyi dizine eklemez (robots + noindex). Örnek müşteri görüşleri gerçekleriyle değiştirilmelidir.
 */
 
 export const site = {

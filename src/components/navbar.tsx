@@ -18,11 +18,6 @@ function UstSerit({ seffaf }: { seffaf: boolean }) {
   }`;
   return (
     <div className={seffaf ? "" : "bg-petrol-koyu"}>
-      {site.ornekIcerik ? (
-        <p className="bg-gunes-acik px-5 py-1.5 text-center text-[12.5px] font-semibold text-gunes-koyu">
-          Önizleme sürümü: iletişim bilgileri, rakamlar, referanslar ve müşteri görüşleri örnektir.
-        </p>
-      ) : null}
       <div className="mx-auto flex h-11 max-w-sayfa items-center justify-between gap-4 px-5 text-white sm:px-8">
         <p className="hidden text-[13px] font-semibold text-white/85 sm:block">{site.belgeNo}</p>
         <div className="ml-auto flex items-center gap-2">

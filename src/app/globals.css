@@ -1,29 +1,34 @@
 @import "tailwindcss";
-
-/*
-  Demtur: "vardiya sabahı" paleti.
-  Şafak laciverdi (koyu yüzeyler ve kalkış tablosu), sokak lambası kehribarı (tek vurgu),
-  beton grisi zemin. Yeşil yalnızca "kapıda / zamanında" durumunu anlatır.
-  Yazı: Overpass (karayolu tabelası kökenli), tek aile; saat ve plakalar sabit genişlikli rakamla.
-*/
-@theme {
-  --color-safak: #142a44;
-  --color-gece: #0c1a2b;
-  --color-gece-2: #13253b;
-  --color-kehribar: #f2a93b;
-  --color-kehribar-koyu: #9a5f12;
-  --color-beton: #eceff2;
-  --color-kagit: #ffffff;
-  --color-murekkep: #13202f;
-  --color-ikincil: #55636f;
-  --color-cizgi: #d6dbe1;
-  --color-zamaninda: #2e9e6a;
-
-  --font-sans: var(--font-overpass), "Segoe UI", system-ui, sans-serif;
-}
+@config "../../tailwind.config.ts";
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: #ffffff;
+  color: theme(--color-metin);
+  font-family: theme(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: theme(--font-baslik);
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+}
+
+:focus-visible {
+  outline: 3px solid theme(--color-turuncu);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.rakam {
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -34,28 +39,21 @@ html {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-body {
-  background: var(--color-beton);
-  color: var(--color-murekkep);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
+/* Açılıştaki güzergah kartında servis simgesinin yol boyunca ilerlemesi */
+@keyframes yol-al {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
 }
-
-:focus-visible {
-  outline: 3px solid var(--color-kehribar);
-  outline-offset: 2px;
-}
-
-.rakam {
-  font-variant-numeric: tabular-nums;
-}
-
-h1,
-h2,
-h3 {
-  text-wrap: balance;
+.yolda {
+  animation: yol-al 9s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  offset-rotate: 0deg;
 }

@@ -6,86 +6,58 @@ import { formuGonder } from "@/lib/eposta";
 export type FormDurumu = {
   sonuc: "bos" | "gonderildi" | "ayarsiz" | "hata" | "gecersiz";
   hatalar?: Record<string, string>;
-  /** React form gönderimden sonra alanları sıfırlar; hata durumunda girilenleri geri doldurmak için */
+  /** React 19 form gönderiminden sonra alanları sıfırlar; başarısızlıkta girilenleri geri doldurmak için */
   degerler?: Record<string, string>;
 };
 
-const degerleri = (f: FormData) =>
-  Object.fromEntries(Array.from(f.entries()).filter(([k, v]) => typeof v === "string" && k !== "web" && !k.startsWith("$")).map(([k, v]) => [k, String(v)]));
-
-const telefon = z
-  .string()
-  .trim()
-  .transform((s) => s.replace(/[^\d+]/g, ""))
-  .refine((s) => s.replace(/\D/g, "").length >= 10, "Telefon numarasını alan koduyla yazın.");
-const kvkk = z.literal("on", { error: "Devam etmek için aydınlatma metnini onaylayın." });
-
 const teklifSemasi = z.object({
-  firma: z.string().trim().min(2, "Firma adını yazın."),
-  yetkili: z.string().trim().min(3, "Adınızı ve soyadınızı yazın."),
-  telefon,
+  ad: z.string().trim().min(3, "Adınızı ve soyadınızı yazın.").max(80),
+  kurum: z.string().trim().min(2, "Kurum adını yazın.").max(120),
+  telefon: z
+    .string()
+    .trim()
+    .refine((s) => s.replace(/\D/g, "").length >= 10, "Telefon numarasını alan koduyla yazın."),
   eposta: z.union([z.literal(""), z.string().trim().email("Geçerli bir e-posta adresi yazın.")]),
-  kisi: z.string().trim().max(10).optional(),
-  vardiya: z.string().max(40).optional(),
-  bolge: z.string().trim().max(1500).optional(),
-  kvkk,
+  hizmet: z.string().max(60),
+  kisi: z.string().trim().max(10),
+  guzergah: z.string().trim().max(500),
+  mesaj: z.string().trim().max(2000),
+  kvkk: z.literal("on", { error: "Devam etmek için aydınlatma metnini onaylayın." }),
 });
 
-const basvuruSemasi = z.object({
-  ad: z.string().trim().min(3, "Adınızı ve soyadınızı yazın."),
-  telefon,
-  ehliyet: z.string().max(10),
-  src: z.string().max(20),
-  deneyim: z.string().trim().max(3).optional(),
-  ilce: z.string().trim().max(60).optional(),
-  kvkk,
-});
-
-function hatalariTopla(e: z.ZodError): Record<string, string> {
-  const h: Record<string, string> = {};
-  for (const i of e.issues) {
-    const alan = String(i.path[0] ?? "genel");
-    h[alan] ??= i.message;
-  }
-  return h;
-}
-
-/** Botlar gizli "web" alanını doldurur; doldurulmuşsa hiçbir şey göndermeden başarılı gibi dön */
-const botMu = (f: FormData) => String(f.get("web") ?? "").length > 0;
+const degerleri = (f: FormData) =>
+  Object.fromEntries(
+    Array.from(f.entries())
+      .filter(([k, v]) => typeof v === "string" && k !== "web" && k !== "kvkk" && !k.startsWith("$"))
+      .map(([k, v]) => [k, String(v)])
+  );
 
 export async function teklifGonder(_: FormDurumu, f: FormData): Promise<FormDurumu> {
-  if (botMu(f)) return { sonuc: "gonderildi" };
-  const v = teklifSemasi.safeParse(Object.fromEntries(f));
-  if (!v.success) return { sonuc: "gecersiz", hatalar: hatalariTopla(v.error), degerler: degerleri(f) };
+  // Gizli "web" alanı yalnızca botlar tarafından doldurulur: sessizce başarılı dön
+  if (String(f.get("web") ?? "")) return { sonuc: "gonderildi" };
+
+  const ham = Object.fromEntries(f);
+  const v = teklifSemasi.safeParse({ hizmet: "", kisi: "", guzergah: "", mesaj: "", eposta: "", ...ham });
+  if (!v.success) {
+    const hatalar: Record<string, string> = {};
+    for (const i of v.error.issues) hatalar[String(i.path[0])] ??= i.message;
+    return { sonuc: "gecersiz", hatalar, degerler: degerleri(f) };
+  }
+
   const d = v.data;
-  const s = await formuGonder(
-    `Güzergah teklifi talebi: ${d.firma}`,
+  const sonuc = await formuGonder(
+    `Servis teklif talebi: ${d.kurum}`,
     [
-      ["Firma", d.firma],
-      ["Yetkili", d.yetkili],
+      ["Ad soyad", d.ad],
+      ["Kurum", d.kurum],
       ["Telefon", d.telefon],
       ["E-posta", d.eposta],
-      ["Personel sayısı", d.kisi ?? ""],
-      ["Vardiya düzeni", d.vardiya ?? ""],
-      ["Fabrika ve güzergah bölgeleri", d.bolge ?? ""],
+      ["Hizmet", d.hizmet],
+      ["Kişi sayısı", d.kisi],
+      ["Güzergah", d.guzergah],
+      ["Mesaj", d.mesaj],
     ],
     d.eposta || undefined
   );
-  return { sonuc: s.durum, degerler: s.durum === "gonderildi" ? undefined : degerleri(f) };
-}
-
-export async function basvuruGonder(_: FormDurumu, f: FormData): Promise<FormDurumu> {
-  if (botMu(f)) return { sonuc: "gonderildi" };
-  const v = basvuruSemasi.safeParse(Object.fromEntries(f));
-  if (!v.success) return { sonuc: "gecersiz", hatalar: hatalariTopla(v.error), degerler: degerleri(f) };
-  const d = v.data;
-  const s = await formuGonder(`Şoför başvurusu: ${d.ad}`, [
-    ["Ad soyad", d.ad],
-    ["Telefon", d.telefon],
-    ["Ehliyet sınıfı", d.ehliyet],
-    ["SRC belgesi", d.src],
-    ["Deneyim (yıl)", d.deneyim ?? ""],
-    ["Oturduğu ilçe", d.ilce ?? ""],
-  ]);
-  return { sonuc: s.durum, degerler: s.durum === "gonderildi" ? undefined : degerleri(f) };
+  return { sonuc, degerler: sonuc === "gonderildi" ? undefined : degerleri(f) };
 }

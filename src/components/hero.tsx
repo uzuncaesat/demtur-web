@@ -55,7 +55,7 @@ export function Hero() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 1.2, ease: "easeInOut" }}
               >
-                <Image src={fotolar[sira]} alt="" fill priority={sira === 0} sizes="100vw" className="object-cover object-[center_82%] lg:scale-110 lg:blur-2xl lg:object-center" />
+                <Image src={fotolar[sira]} alt="" fill priority={sira === 0} sizes="100vw" className="object-cover object-[center_96%] lg:scale-110 lg:blur-2xl lg:object-center" />
               </motion.div>
             </AnimatePresence>
           ) : (

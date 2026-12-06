@@ -39,7 +39,7 @@ export const site = {
    * ör. ["/hero/filo-1.jpg", "/hero/filo-2.jpg"]. Boşken geçici zemin gösterilir.
    * İdeal fotoğraf: yatay, en az 2400 px genişlik, araçlar yan yana dizili, sol alt köşe sade (başlık oraya biner).
    */
-  heroFotolar: ["/hero/otobus.jpg"] as string[], // dikey (720x1280): Instagram reels karesi, ön camdaki yolcular bulanıklaştırıldı
+  heroFotolar: ["/hero/otobus-orta.jpg"] as string[], // dikey (556x1280, otobüs ortada): Instagram reels karesi, ön camdaki yolcular bulanıklaştırıldı
   heroFotoAlt: "HollyDem Tur otobüsü sisli bir sabah otoyolda",
   sosyal: {
     instagram: "",

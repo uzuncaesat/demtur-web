@@ -2,34 +2,36 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Hero } from "@/components/hero";
 import { Kapsayici, SectionHead } from "@/components/section-head";
-import { ServiceCard } from "@/components/service-card";
+import { StatCounter } from "@/components/stat-counter";
 import { StepsHowItWorks } from "@/components/steps-how-it-works";
 import { LogoCloud, Testimonials } from "@/components/logo-cloud";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { CtaBand } from "@/components/cta-band";
 import { Reveal } from "@/components/reveal";
 import { Ikon } from "@/components/ikon";
-import { hizmetler, nedenBiz, sss } from "@/lib/site";
+import { nedenBiz, rakamlar, site, sss } from "@/lib/site";
 
 export default function AnaSayfa() {
   return (
     <>
       <Hero />
 
-      {/* Hizmetler */}
-      <section className="bg-white py-20 sm:py-24">
-        <Kapsayici className="flex flex-col gap-12">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHead ust="Hizmetlerimiz" baslik="Kurumunuzun taşıma ihtiyacına tek muhatap" aciklama="Vardiyalı personelden okul öğrencisine, yabancı misafirden proje sahasına kadar." />
-            <Link href="/hizmetler" className="inline-flex shrink-0 items-center gap-2 text-[16px] font-bold text-lacivert hover:text-turuncu-koyu">
-              Tüm hizmetler <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </Link>
+      {/* Kısa tanıtım + rakamlar */}
+      <section className="bg-white pb-20 pt-20 sm:pb-24 sm:pt-24">
+        <Kapsayici className="grid grid-cols-[minmax(0,1fr)] items-end gap-12 lg:grid-cols-[1fr_1.1fr]">
+          <div className="flex flex-col gap-6">
+            <SectionHead ust={site.ad} baslik="Güvenli, dakik ve kayıt altında taşımacılık" aciklama={`${site.kurulusYili}'dan bu yana ${site.sehir}'nin fabrikalarına ve okullarına servis hizmeti veriyoruz. Her aracımız izlenir, her şoförümüz belgelidir, her sefer kayıt altındadır.`} />
+            <Reveal>
+              <Link href="/hakkimizda" className="inline-flex items-center gap-2 text-[16px] font-bold text-lacivert hover:text-turuncu-koyu">
+                Bizi tanıyın <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </Link>
+            </Reveal>
           </div>
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {hizmetler.map((h, i) => (
-              <Reveal as="li" key={h.slug} gecikme={i * 0.07}>
-                <ServiceCard sira={i + 1} ad={h.ad} kisa={h.kisa} ikon={h.ikon} href={`/hizmetler#${h.slug}`} />
-              </Reveal>
+          <ul aria-label="Rakamlarla Demtur" className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-cizgi ring-1 ring-cizgi">
+            {rakamlar.map((r) => (
+              <li key={r.etiket} className="bg-white p-6 sm:p-8">
+                <StatCounter {...r} />
+              </li>
             ))}
           </ul>
         </Kapsayici>

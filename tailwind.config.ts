@@ -27,6 +27,7 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--nf-govde)", "system-ui", "sans-serif"],
         baslik: ["var(--nf-baslik)", "var(--nf-govde)", "sans-serif"],
+        dar: ["var(--nf-dar)", "var(--nf-baslik)", "sans-serif"],
       },
       maxWidth: {
         sayfa: "76rem",

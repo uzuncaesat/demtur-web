@@ -25,7 +25,7 @@ export default function Hizmetler() {
       />
 
       {/* Hızlı geçiş */}
-      <nav aria-label="Hizmetler" className="sticky top-[76px] z-30 border-b border-cizgi bg-white/95 backdrop-blur">
+      <nav aria-label="Hizmetler" className="sticky top-[72px] z-30 border-b border-cizgi bg-white/95 backdrop-blur">
         <Kapsayici>
           <ul className="flex gap-2 overflow-x-auto py-3">
             {hizmetler.map((h) => (

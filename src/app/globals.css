@@ -6,29 +6,32 @@ html {
   scroll-padding-top: 6rem;
 }
 
-body {
-  background: #ffffff;
-  color: theme(--color-metin);
-  font-family: theme(--font-sans);
-  -webkit-font-smoothing: antialiased;
-}
+/* Temel stiller katman içinde: font-dar gibi Tailwind sınıfları bunları ezebilsin */
+@layer base {
+  body {
+    background: #ffffff;
+    color: theme(--color-metin);
+    font-family: theme(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
 
-h1,
-h2,
-h3 {
-  font-family: theme(--font-baslik);
-  text-wrap: balance;
-  letter-spacing: -0.015em;
-}
+  h1,
+  h2,
+  h3 {
+    font-family: theme(--font-baslik);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
 
-:focus-visible {
-  outline: 3px solid theme(--color-turuncu);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
+  :focus-visible {
+    outline: 3px solid theme(--color-turuncu);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 
-.rakam {
-  font-variant-numeric: tabular-nums;
+  .rakam {
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

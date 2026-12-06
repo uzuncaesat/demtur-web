@@ -31,12 +31,15 @@ export const site = {
     { gun: "Operasyon hattı", saat: "7/24" },
   ],
   kurulusYili: 2010,
+  belgeNo: "TÜRSAB Belge No: 0000",
+  // Rotapia fabrika ve tedarikçi portalı (üst şeritteki giriş butonları)
+  portalGiris: "https://rotapia-demtur.vercel.app/login",
   /**
-   * Açılıştaki arka plan fotoğrafı. Dosyayı public/hero/ altına koyup yolunu yazın (ör. "/hero/filo.jpg").
-   * Boşken lacivert geçici zemin gösterilir. İdeal fotoğraf: yatay, en az 2400 px genişlik,
-   * araçlar sağ yarıda, sol taraf sade (yazı oraya biner).
+   * Açılışta sırayla değişen fotoğraflar. Dosyaları public/hero/ altına koyup yollarını yazın,
+   * ör. ["/hero/filo-1.jpg", "/hero/filo-2.jpg"]. Boşken geçici zemin gösterilir.
+   * İdeal fotoğraf: yatay, en az 2400 px genişlik, araçlar yan yana dizili, sol alt köşe sade (başlık oraya biner).
    */
-  heroFoto: "",
+  heroFotolar: [] as string[],
   heroFotoAlt: "Demtur filosundaki servis araçları",
   sosyal: {
     instagram: "",
